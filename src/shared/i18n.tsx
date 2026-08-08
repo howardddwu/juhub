@@ -183,6 +183,23 @@ const zh = {
   kingDecree: '国王命令',
   kingNextCmd: '下一道命令',
   kingRedeal: '🔄 重新发牌',
+  // ---- 心有灵犀 ----
+  toolTelepathy: '心有灵犀',
+  toolTelepathyDesc: '两人两台手机，看看是不是想到一块儿了',
+  telepathyIntro: '选一个玩法，两人各自看提示，想好后公开手机一起对答案',
+  telepathyFill: '补词语',
+  telepathyFillDesc: '看前两个字，猜猜后两个字',
+  telepathyFillKicker: '补成四个字的词',
+  telepathyAssoc: '词语联想',
+  telepathyAssocDesc: '看到这个词，你会想到什么？',
+  telepathyAssocKicker: '你会想到什么？',
+  telepathyAction: '动作模拟',
+  telepathyActionDesc: '同时表演，看看默契值多高',
+  telepathyActionKicker: '3-2-1，一起表演',
+  telepathyNext: '下一题 ›',
+  telepathyShuffle: '🔀 换一批',
+  telepathyShowHint: '💡 参考答案',
+  telepathyHideHint: '收起答案',
 };
 
 const en: typeof zh = {
@@ -363,6 +380,22 @@ const en: typeof zh = {
   kingDecree: "King's decree",
   kingNextCmd: 'Next decree',
   kingRedeal: '🔄 Redeal',
+  toolTelepathy: 'Telepathy',
+  toolTelepathyDesc: "Two phones, two minds — see if you're in sync (Chinese wordplay)",
+  telepathyIntro: 'Pick a mode, both look at the prompt, then reveal your phones and compare',
+  telepathyFill: 'Fill the blank',
+  telepathyFillDesc: 'See two characters, guess the other two (Chinese idioms)',
+  telepathyFillKicker: 'Complete the 4-character phrase',
+  telepathyAssoc: 'Word association',
+  telepathyAssocDesc: 'What does this word make you think of?',
+  telepathyAssocKicker: 'What comes to mind?',
+  telepathyAction: 'Act it out',
+  telepathyActionDesc: 'Perform at the same time, see if you match',
+  telepathyActionKicker: '3-2-1, act it out together',
+  telepathyNext: 'Next ›',
+  telepathyShuffle: '🔀 Shuffle',
+  telepathyShowHint: '💡 Reference answers',
+  telepathyHideHint: 'Hide answers',
 };
 
 export type Texts = typeof zh;

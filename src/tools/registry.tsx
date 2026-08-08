@@ -49,4 +49,12 @@ export const TOOLS: ToolMeta[] = [
     path: '/drink',
     component: lazy(() => import('./drink/DrinkApp')),
   },
+  {
+    id: 'telepathy',
+    icon: '🔮',
+    title: (t) => t.toolTelepathy,
+    desc: (t) => t.toolTelepathyDesc,
+    path: '/telepathy',
+    component: lazy(() => import('./telepathy/TelepathyApp')),
+  },
 ];
