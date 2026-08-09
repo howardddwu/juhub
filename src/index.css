@@ -1219,6 +1219,17 @@ select:focus {
   font-weight: 700;
 }
 
+.undercover-status {
+  font-size: 52px;
+}
+
+.undercover-text-fallback {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 90%;
+}
+
 .king-hide {
   font-size: 14px;
   opacity: 0.8;

@@ -51,7 +51,7 @@ export default function TelepathyApp({ subpath }: ToolProps) {
         backPath="/telepathy"
         title={t.telepathyAssoc}
         kicker={t.telepathyAssocKicker}
-        items={assocDeck.map((d) => ({ main: d.word, hints: d.hints }))}
+        items={assocDeck.map((d) => ({ main: d.word, hints: d.hints, speakText: `说到${d.word}，我会想到——` }))}
       />
     );
   }
