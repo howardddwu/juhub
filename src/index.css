@@ -1614,3 +1614,262 @@ select:focus {
   25% { translate: -6px; }
   75% { translate: 6px; }
 }
+
+/* ---- 画中有鬼 ---- */
+.sketch-code-input {
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 700;
+  font-size: 20px;
+  text-align: center;
+}
+
+.sketch-or {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
+
+.sketch-rules {
+  font-size: 13px;
+  margin-top: 18px;
+}
+
+.sketch-code-badge {
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  font-size: 13px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.sketch-banner.warn {
+  background: var(--warn);
+  color: #fff;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.sketch-room-card {
+  text-align: center;
+}
+
+.sketch-room-code {
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  margin: 4px 0 12px;
+  color: var(--primary);
+}
+
+.sketch-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.sketch-pname {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15px;
+}
+
+.sketch-pname.offline {
+  opacity: 0.5;
+}
+
+.sketch-offline {
+  font-size: 11px;
+  color: var(--warn);
+}
+
+.sketch-word {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sketch-word span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sketch-word b {
+  font-size: 22px;
+}
+
+.sketch-word small {
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.sketch-word.spy {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.sketch-word-eye {
+  font-size: 20px;
+}
+
+.sketch-turn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--card);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sketch-turn.mine {
+  animation: sketch-pulse 1.2s ease-in-out infinite;
+}
+
+.sketch-turn-count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+
+.sketch-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  background: #fff;
+  touch-action: none;
+}
+
+.sketch-canvas.can-draw {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  cursor: crosshair;
+}
+
+.sketch-skip {
+  margin-top: 10px;
+}
+
+.sketch-order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.sketch-order .sketch-pname {
+  font-size: 13px;
+}
+
+.sketch-order-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 4px;
+  border-radius: 8px;
+}
+
+.sketch-order-item.now {
+  background: var(--primary-soft);
+  font-weight: 700;
+}
+
+.sketch-arrow {
+  color: var(--text-dim);
+}
+
+.sketch-vote-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sketch-vote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  border: 1.5px solid var(--border);
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+  padding: 12px;
+}
+
+.sketch-vote.chosen {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
+.sketch-voted-tick {
+  font-size: 12px;
+  color: var(--pos);
+}
+
+.sketch-result.win {
+  border: 2px solid var(--pos);
+}
+
+.sketch-result.lose {
+  border: 2px solid var(--danger);
+}
+
+.sketch-result-word {
+  font-size: 15px;
+  color: var(--text-dim);
+}
+
+.sketch-result-word b {
+  color: var(--text);
+  font-size: 18px;
+}
+
+.sketch-result + .ballot-hint,
+.sketch-page .sketch-canvas {
+  margin-bottom: 4px;
+}
+
+.sketch-who-voted {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+@keyframes sketch-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(15 118 110 / 0%); }
+  50% { box-shadow: 0 0 0 5px rgb(15 118 110 / 25%); }
+}

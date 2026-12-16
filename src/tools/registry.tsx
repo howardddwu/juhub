@@ -81,4 +81,12 @@ export const TOOLS: ToolMeta[] = [
     path: '/reaction',
     component: lazy(() => import('./reaction/ReactionApp')),
   },
+  {
+    id: 'sketch',
+    icon: '🖌️',
+    title: (t) => t.toolSketch,
+    desc: (t) => t.toolSketchDesc,
+    path: '/sketch',
+    component: lazy(() => import('./sketch/SketchApp')),
+  },
 ];

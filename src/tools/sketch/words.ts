@@ -1,0 +1,23 @@
+/** 画中有鬼词库：都是好画、大家都认识的东西（中 / 英对照） */
+export const WORDS: [string, string][] = [
+  ['西瓜', 'Watermelon'], ['香蕉', 'Banana'], ['菠萝', 'Pineapple'], ['葡萄', 'Grapes'], ['草莓', 'Strawberry'],
+  ['冰淇淋', 'Ice cream'], ['汉堡', 'Burger'], ['披萨', 'Pizza'], ['饺子', 'Dumpling'], ['火锅', 'Hot pot'],
+  ['寿司', 'Sushi'], ['蛋糕', 'Cake'], ['煎蛋', 'Fried egg'], ['棒棒糖', 'Lollipop'], ['奶茶', 'Bubble tea'],
+  ['猫', 'Cat'], ['狗', 'Dog'], ['长颈鹿', 'Giraffe'], ['大象', 'Elephant'], ['企鹅', 'Penguin'],
+  ['蛇', 'Snake'], ['兔子', 'Rabbit'], ['鲨鱼', 'Shark'], ['章鱼', 'Octopus'], ['蜗牛', 'Snail'],
+  ['蝴蝶', 'Butterfly'], ['熊猫', 'Panda'], ['猫头鹰', 'Owl'], ['螃蟹', 'Crab'], ['恐龙', 'Dinosaur'],
+  ['雨伞', 'Umbrella'], ['眼镜', 'Glasses'], ['帽子', 'Hat'], ['袜子', 'Sock'], ['高跟鞋', 'High heels'],
+  ['剪刀', 'Scissors'], ['钥匙', 'Key'], ['闹钟', 'Alarm clock'], ['台灯', 'Desk lamp'], ['马桶', 'Toilet'],
+  ['牙刷', 'Toothbrush'], ['手机', 'Phone'], ['耳机', 'Headphones'], ['电视', 'TV'], ['吉他', 'Guitar'],
+  ['钢琴', 'Piano'], ['相机', 'Camera'], ['书包', 'Backpack'], ['铅笔', 'Pencil'], ['蜡烛', 'Candle'],
+  ['自行车', 'Bicycle'], ['飞机', 'Airplane'], ['火箭', 'Rocket'], ['轮船', 'Ship'], ['火车', 'Train'],
+  ['热气球', 'Hot air balloon'], ['摩天轮', 'Ferris wheel'], ['滑板', 'Skateboard'], ['救护车', 'Ambulance'], ['直升机', 'Helicopter'],
+  ['太阳', 'Sun'], ['月亮', 'Moon'], ['彩虹', 'Rainbow'], ['雪人', 'Snowman'], ['火山', 'Volcano'],
+  ['仙人掌', 'Cactus'], ['蘑菇', 'Mushroom'], ['向日葵', 'Sunflower'], ['圣诞树', 'Christmas tree'], ['闪电', 'Lightning'],
+  ['城堡', 'Castle'], ['灯塔', 'Lighthouse'], ['帐篷', 'Tent'], ['金字塔', 'Pyramid'], ['桥', 'Bridge'],
+  ['足球', 'Soccer ball'], ['篮球', 'Basketball'], ['游泳', 'Swimming'], ['钓鱼', 'Fishing'], ['跳绳', 'Jump rope'],
+  ['机器人', 'Robot'], ['外星人', 'Alien'], ['幽灵', 'Ghost'], ['海盗', 'Pirate'], ['美人鱼', 'Mermaid'],
+  ['医生', 'Doctor'], ['厨师', 'Chef'], ['警察', 'Police officer'], ['宇航员', 'Astronaut'], ['魔术师', 'Magician'],
+  ['生日', 'Birthday'], ['婚礼', 'Wedding'], ['睡觉', 'Sleeping'], ['打喷嚏', 'Sneeze'], ['自拍', 'Selfie'],
+  ['礼物', 'Gift'], ['皇冠', 'Crown'], ['宝藏', 'Treasure'], ['气球', 'Balloon'], ['风筝', 'Kite'],
+];
