@@ -259,6 +259,16 @@ const zh = {
   hueSeeFinal: '看最终排名 🏆',
   hueWinner: '色感最强',
   hueRestart: '🔄 再来一局',
+  hueQuick: '简易版',
+  hueQuickDesc: '随机出题、不计分，出题人按住看答案，大家口头猜',
+  hueFull: '完整版',
+  hueFullDesc: '录入玩家、轮流出题、自动计分排名',
+  hueQuickRound: (n: number) => `第 ${n} 题`,
+  hueQuickTapHint: '点格子放标记，再点取消',
+  hueQuickPeek: '👀 出题人按住看答案',
+  hueQuickReveal: '揭晓',
+  hueQuickSkip: '换一题',
+  hueQuickNext: '下一题 ›',
 };
 
 const en: typeof zh = {
@@ -512,6 +522,16 @@ const en: typeof zh = {
   hueSeeFinal: 'Final ranking 🏆',
   hueWinner: 'Best color sense',
   hueRestart: '🔄 Play again',
+  hueQuick: 'Quick play',
+  hueQuickDesc: 'Random color, no scoring — cue-giver holds to peek, everyone guesses out loud',
+  hueFull: 'Full game',
+  hueFullDesc: 'Add players, take turns giving clues, auto scoring',
+  hueQuickRound: (n) => `Round ${n}`,
+  hueQuickTapHint: 'Tap to place a marker, tap again to remove',
+  hueQuickPeek: '👀 Cue-giver: hold to peek',
+  hueQuickReveal: 'Reveal',
+  hueQuickSkip: 'New color',
+  hueQuickNext: 'Next ›',
 };
 
 export type Texts = typeof zh;

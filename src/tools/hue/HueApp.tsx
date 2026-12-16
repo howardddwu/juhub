@@ -6,6 +6,7 @@ import { Avatar } from '../../shared/Avatar';
 import { navigate } from '../../router';
 import type { ToolProps } from '../registry';
 import { PlayerInput } from '../drink/PlayerInput';
+import { QuickGame } from './HueQuick';
 import { HueBoard } from './HueBoard';
 import { cellLabel, colorAt, drawTargets, inkOn, sameCell, scoreRound, type Cell, type Marker } from './hueLogic';
 
@@ -16,7 +17,7 @@ type Phase = 'setup' | 'handoff' | 'pick' | 'guess' | 'between' | 'reveal' | 'fi
  * 出题人私下从 4 张色卡里选一个 → 说一个词 → 其他人依次在色板上落子 →
  * （可选）出题人再说一个词，大家倒序再落一子 → 揭晓，按离目标的远近计分。
  */
-export default function HueApp(_props: ToolProps) {
+function FullGame() {
   const { t } = useI18n();
   const { toast } = useDialogs();
   const [players, setPlayers] = useState<string[]>([]);
@@ -261,7 +262,7 @@ export default function HueApp(_props: ToolProps) {
   // ---- 设置 ----
   return (
     <div className="page">
-      {nav(t.toolHue, () => navigate('/'))}
+      {nav(t.hueFull, () => navigate('/hue'))}
       <p className="ballot-hint">{t.hueIntro}</p>
 
       <h2 className="section-title">{t.teamsPeople(players.length)}</h2>
@@ -310,4 +311,39 @@ export default function HueApp(_props: ToolProps) {
       </>
     );
   }
+}
+
+/** 入口：选完整版（录人计分）或简易版（随机出题，自己玩） */
+export default function HueApp({ subpath }: ToolProps) {
+  const { t } = useI18n();
+  const [mode] = subpath.split('/');
+  if (mode === 'full') return <FullGame />;
+  if (mode === 'quick') return <QuickGame />;
+
+  const modes = [
+    { id: 'quick', icon: '⚡', title: t.hueQuick, desc: t.hueQuickDesc },
+    { id: 'full', icon: '🏆', title: t.hueFull, desc: t.hueFullDesc },
+  ];
+  return (
+    <div className="page">
+      <header className="nav">
+        <button className="icon-btn" onClick={() => navigate('/')} aria-label="back">
+          ‹
+        </button>
+        <h1>{t.toolHue}</h1>
+        <span className="nav-spacer" />
+      </header>
+      <p className="ballot-hint">{t.hueIntro}</p>
+      {modes.map((m) => (
+        <button key={m.id} className="card tool-card" onClick={() => navigate(`/hue/${m.id}`)}>
+          <span className="tool-card-icon">{m.icon}</span>
+          <span className="tool-card-main">
+            <span className="tool-card-title">{m.title}</span>
+            <span className="tool-card-desc">{m.desc}</span>
+          </span>
+          <span className="tool-card-arrow">›</span>
+        </button>
+      ))}
+    </div>
+  );
 }

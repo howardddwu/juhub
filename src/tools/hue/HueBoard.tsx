@@ -16,7 +16,8 @@ export function HueBoard({
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) cells.push({ r, c });
 
   return (
-    <div className="hue-board" style={{ gridTemplateColumns: `14px repeat(${COLS}, 1fr)` }}>
+    <div className="hue-board-wrap">
+    <div className="hue-board" style={{ gridTemplateColumns: `16px repeat(${COLS}, minmax(17px, 1fr))` }}>
       <span />
       {Array.from({ length: COLS }, (_, c) => (
         <span key={`h${c}`} className="hue-axis">
@@ -47,13 +48,14 @@ export function HueBoard({
         );
       })}
     </div>
+    </div>
   );
 }
 
 function FragmentCell({ cell, first, children }: { cell: Cell; first: boolean; children: React.ReactNode }) {
   return (
     <>
-      {first && <span className="hue-axis">{ROW_LABELS[cell.r]}</span>}
+      {first && <span className="hue-axis hue-axis-row">{ROW_LABELS[cell.r]}</span>}
       {children}
     </>
   );

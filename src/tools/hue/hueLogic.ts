@@ -1,11 +1,13 @@
 /**
  * 色感默契：纯逻辑（无 React），方便单测。
- * 色板是自己生成的 20 列 × 12 行 HSL 网格：列 = 色相环一圈，行 = 从浅到深。
+ * 色板是自己生成的 25 列 × 20 行 HSL 网格（竖长，适合手机竖屏）：前 24 列 = 色相环一圈（每列 15°），
+ * 最后 1 列是黑白灰；行 = 从很浅到很深，中间行最鲜艳。
  */
 
-export const COLS = 20;
-export const ROWS = 12;
-export const ROW_LABELS = 'ABCDEFGHIJKL'.split('');
+export const HUE_COLS = 24;
+export const COLS = HUE_COLS + 1; // +1 灰阶列
+export const ROWS = 20;
+export const ROW_LABELS = 'ABCDEFGHIJKLMNOPQRST'.split('');
 
 export interface Cell {
   r: number;
@@ -21,21 +23,25 @@ export function cellLabel({ r, c }: Cell): string {
   return `${ROW_LABELS[r]}${c + 1}`;
 }
 
-export function lightnessAt(r: number): number {
-  return 86 - (r * 62) / (ROWS - 1);
+const isGray = (c: number) => c === HUE_COLS;
+
+export function lightnessAt({ r, c }: Cell): number {
+  // 灰阶列从近白到近黑拉满；彩色列 93% → 15%
+  return isGray(c) ? 97 - (r * 92) / (ROWS - 1) : 93 - (r * 78) / (ROWS - 1);
 }
 
-export function colorAt({ r, c }: Cell): string {
-  const hue = Math.round((c * 360) / COLS);
-  const light = lightnessAt(r);
+export function colorAt(cell: Cell): string {
+  const light = lightnessAt(cell).toFixed(1);
+  if (isGray(cell.c)) return `hsl(0 0% ${light}%)`;
+  const hue = cell.c * (360 / HUE_COLS);
   // 中间行饱和度最高，两头（很浅 / 很深）略收，避免浅色发荧光、深色糊成一片
-  const sat = 88 - Math.abs(r - (ROWS - 1) / 2) * 4;
-  return `hsl(${hue} ${sat.toFixed(0)}% ${light.toFixed(1)}%)`;
+  const sat = 92 - Math.abs(cell.r - (ROWS - 1) / 2) * 4;
+  return `hsl(${hue} ${sat.toFixed(0)}% ${light}%)`;
 }
 
 /** 在这个格子上写字该用深色还是浅色 */
-export function inkOn({ r }: Cell): string {
-  return lightnessAt(r) > 55 ? '#1f2937' : '#ffffff';
+export function inkOn(cell: Cell): string {
+  return lightnessAt(cell) > 55 ? '#1f2937' : '#ffffff';
 }
 
 /** 两格之间的「环」距离：同格 0，紧邻一圈 1，再外一圈 2 */

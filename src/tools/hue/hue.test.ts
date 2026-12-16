@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cellLabel, cuerPoints, drawTargets, guessPoints, ringDistance, scoreRound } from './hueLogic';
+import { cellLabel, colorAt, cuerPoints, drawTargets, guessPoints, ringDistance, scoreRound } from './hueLogic';
 
 describe('色感默契计分', () => {
   const target = { r: 5, c: 10 };
@@ -32,7 +32,11 @@ describe('色感默契计分', () => {
 
   it('坐标标签', () => {
     expect(cellLabel({ r: 0, c: 0 })).toBe('A1');
-    expect(cellLabel({ r: 11, c: 19 })).toBe('L20');
+    expect(cellLabel({ r: 19, c: 24 })).toBe('T25');
+  });
+
+  it('最后一列是灰阶', () => {
+    expect(colorAt({ r: 0, c: 24 })).toMatch(/^hsl\(0 0% /);
   });
 
   it('抽的色卡不重复', () => {
