@@ -17,12 +17,13 @@ import {
 
 type Mode = 'light' | 'color' | 'emoji';
 
+/** 中央提示的四个朝向：下 / 左 / 上 / 右 */
+const QUAD_ROTATIONS = [0, 90, 180, -90];
+
 interface Stim {
   text: string;
   color?: string;
   bg?: string;
-  /** 正反各显示一份，方便对面的人看字 */
-  mirror?: boolean;
 }
 
 /**
@@ -149,7 +150,7 @@ function Arena({ count, mode, goal, onExit }: { count: number; mode: Mode; goal:
         }
         if (mode === 'color') {
           const c = colorTarget();
-          setStim({ text: word(c.word), color: c.ink.hex, mirror: true });
+          setStim({ text: word(c.word), color: c.ink.hex });
         } else {
           setStim({ text: target });
         }
@@ -173,7 +174,7 @@ function Arena({ count, mode, goal, onExit }: { count: number; mode: Mode; goal:
         }
         if (mode === 'color') {
           const d = colorDecoy();
-          setStim({ text: word(d.word), color: d.ink.hex, mirror: true });
+          setStim({ text: word(d.word), color: d.ink.hex });
         } else {
           setStim({ text: emojiDecoy(target) });
         }
@@ -236,15 +237,15 @@ function Arena({ count, mode, goal, onExit }: { count: number; mode: Mode; goal:
           }
         }}
       >
-        {stage === 'intro' && <div className="react-kicker">{t.reactFind}</div>}
-        {stim.mirror && (
-          <div className="react-stim flipped" style={{ color: stim.color }}>
-            {stim.text}
+        {/* 四个方向各一份，每条边的人看到的都是正的 */}
+        {QUAD_ROTATIONS.map((deg) => (
+          <div key={deg} className="react-quad" style={{ transform: `translate(-50%, -50%) rotate(${deg}deg) translateY(var(--quad-offset))` }}>
+            {stage === 'intro' && <div className="react-kicker">{t.reactFind}</div>}
+            <div className="react-stim" style={{ color: stim.color }}>
+              {stim.text}
+            </div>
           </div>
-        )}
-        <div className="react-stim" style={{ color: stim.color }}>
-          {stim.text}
-        </div>
+        ))}
       </div>
 
       {/* 四周按键 */}

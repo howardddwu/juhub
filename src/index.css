@@ -1503,28 +1503,35 @@ select:focus {
   inset: 118px;
   border-radius: 28px;
   background: #1b2129;
+  transition: background 0.08s;
+  cursor: pointer;
+  overflow: hidden;
+  container-type: size;
+}
+
+.react-quad {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* 往各自那条边推，推多远取中央区域较短边的约 30% */
+  --quad-offset: 30cqmin;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 4vmin;
-  transition: background 0.08s;
-  cursor: pointer;
+  gap: 2px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .react-stim {
-  font-size: min(18vmin, 140px);
+  font-size: min(15cqmin, 110px);
   font-weight: 800;
   line-height: 1;
   text-align: center;
 }
 
-.react-stim.flipped {
-  transform: rotate(180deg);
-}
-
 .react-kicker {
-  font-size: 20px;
+  font-size: min(4cqmin, 20px);
   opacity: 0.8;
 }
 
