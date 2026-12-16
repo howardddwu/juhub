@@ -1473,3 +1473,137 @@ select:focus {
   font-size: 11px;
   opacity: 0.75;
 }
+
+/* ---- 反应王 ---- */
+.react-count {
+  display: flex;
+  gap: 6px;
+}
+
+.react-mode.active {
+  border: 1.5px solid var(--primary);
+  background: var(--primary-soft);
+}
+
+.react-arena {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #0b0f14;
+  color: #fff;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.react-center {
+  position: absolute;
+  inset: 118px;
+  border-radius: 28px;
+  background: #1b2129;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4vmin;
+  transition: background 0.08s;
+  cursor: pointer;
+}
+
+.react-stim {
+  font-size: min(18vmin, 140px);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+}
+
+.react-stim.flipped {
+  transform: rotate(180deg);
+}
+
+.react-kicker {
+  font-size: 20px;
+  opacity: 0.8;
+}
+
+.react-btn {
+  position: absolute;
+  width: 128px;
+  height: 84px;
+  border: none;
+  border-radius: 22px;
+  color: #fff;
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 0 rgb(0 0 0 / 35%);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.react-btn:active {
+  box-shadow: 0 2px 0 rgb(0 0 0 / 35%);
+  filter: brightness(1.15);
+}
+
+.react-btn.point {
+  outline: 5px solid #fff;
+}
+
+.react-btn.foul {
+  animation: react-shake 0.4s;
+  opacity: 0.55;
+}
+
+.react-btn-score {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.react-btn-label {
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.react-exit {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top));
+  right: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  font-size: 16px;
+  z-index: 5;
+}
+
+.react-win {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 20px;
+  animation: fade-in 0.2s;
+}
+
+.react-win-title {
+  font-size: 56px;
+  font-weight: 800;
+}
+
+@keyframes react-shake {
+  0%, 100% { translate: 0; }
+  25% { translate: -6px; }
+  75% { translate: 6px; }
+}

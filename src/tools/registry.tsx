@@ -73,4 +73,12 @@ export const TOOLS: ToolMeta[] = [
     path: '/hue',
     component: lazy(() => import('./hue/HueApp')),
   },
+  {
+    id: 'reaction',
+    icon: '⚡',
+    title: (t) => t.toolReaction,
+    desc: (t) => t.toolReactionDesc,
+    path: '/reaction',
+    component: lazy(() => import('./reaction/ReactionApp')),
+  },
 ];
