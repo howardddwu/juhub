@@ -65,4 +65,12 @@ export const TOOLS: ToolMeta[] = [
     path: '/undercover',
     component: lazy(() => import('./undercover/UndercoverApp')),
   },
+  {
+    id: 'hue',
+    icon: '🎨',
+    title: (t) => t.toolHue,
+    desc: (t) => t.toolHueDesc,
+    path: '/hue',
+    component: lazy(() => import('./hue/HueApp')),
+  },
 ];

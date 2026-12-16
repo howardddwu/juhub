@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest';
+import { cellLabel, cuerPoints, drawTargets, guessPoints, ringDistance, scoreRound } from './hueLogic';
+
+describe('色感默契计分', () => {
+  const target = { r: 5, c: 10 };
+
+  it('环距离取行列差的较大值', () => {
+    expect(ringDistance(target, { r: 5, c: 10 })).toBe(0);
+    expect(ringDistance(target, { r: 6, c: 11 })).toBe(1);
+    expect(ringDistance(target, { r: 3, c: 11 })).toBe(2);
+  });
+
+  it('猜色者：命中 3 / 紧邻 2 / 外圈 1 / 再远 0', () => {
+    expect(guessPoints(target, target)).toBe(3);
+    expect(guessPoints(target, { r: 4, c: 9 })).toBe(2);
+    expect(guessPoints(target, { r: 7, c: 12 })).toBe(1);
+    expect(guessPoints(target, { r: 8, c: 10 })).toBe(0);
+  });
+
+  it('出题人：3×3 范围内每个标记 1 分', () => {
+    expect(cuerPoints(target, [target, { r: 4, c: 11 }, { r: 3, c: 10 }])).toBe(2);
+  });
+
+  it('一轮结算把同一人的两个标记加起来', () => {
+    const s = scoreRound('出题', target, [
+      { player: 'A', cell: { r: 4, c: 10 } },
+      { player: 'B', cell: { r: 0, c: 0 } },
+      { player: 'A', cell: target },
+    ]);
+    expect(s).toEqual({ 出题: 2, A: 5, B: 0 });
+  });
+
+  it('坐标标签', () => {
+    expect(cellLabel({ r: 0, c: 0 })).toBe('A1');
+    expect(cellLabel({ r: 11, c: 19 })).toBe('L20');
+  });
+
+  it('抽的色卡不重复', () => {
+    const cards = drawTargets(4);
+    const keys = new Set(cards.map(cellLabel));
+    expect(keys.size).toBe(4);
+  });
+});
