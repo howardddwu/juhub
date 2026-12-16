@@ -1,19 +1,23 @@
-import { COLS, ROWS, ROW_LABELS, cellLabel, colorAt, inkOn, ringDistance, sameCell, type Cell, type Marker } from './hueLogic';
+import { useI18n } from '../../shared/i18n';
+import { ROW_LABELS, SIZES, SIZE_IDS, cellCount, cellLabel, colsOf, type BoardSize, type SizeId, colorAt, inkOn, ringDistance, sameCell, type Cell, type Marker } from './hueLogic';
 
 /** 色板：20×12 网格 + 行列标签；可显示标记、待确认的选中格、揭晓时的目标框 */
 export function HueBoard({
+  board,
   markers = [],
   selected,
   target,
   onPick,
 }: {
+  board: BoardSize;
   markers?: Marker[];
   selected?: Cell | null;
   target?: Cell | null;
   onPick?: (cell: Cell) => void;
 }) {
   const cells: Cell[] = [];
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) cells.push({ r, c });
+  const COLS = colsOf(board);
+  for (let r = 0; r < board.rows; r++) for (let c = 0; c < COLS; c++) cells.push({ r, c });
 
   return (
     <div className="hue-board-wrap">
@@ -37,7 +41,7 @@ export function HueBoard({
           <FragmentCell key={cellLabel(cell)} cell={cell} first={cell.c === 0}>
             <button
               className={cls}
-              style={{ background: colorAt(cell), color: inkOn(cell) }}
+              style={{ background: colorAt(cell, board), color: inkOn(cell, board) }}
               onClick={onPick ? () => onPick(cell) : undefined}
               disabled={!onPick}
               aria-label={cellLabel(cell)}
@@ -58,5 +62,20 @@ function FragmentCell({ cell, first, children }: { cell: Cell; first: boolean; c
       {first && <span className="hue-axis hue-axis-row">{ROW_LABELS[cell.r]}</span>}
       {children}
     </>
+  );
+}
+
+/** 色板大小选择：小 / 中 / 大，按钮上写格子数 */
+export function SizePicker({ value, onChange }: { value: SizeId; onChange: (id: SizeId) => void }) {
+  const { t } = useI18n();
+  return (
+    <div className="hue-seg">
+      {SIZE_IDS.map((id) => (
+        <button key={id} className={`btn grow hue-size-btn ${value === id ? 'primary' : ''}`} onClick={() => onChange(id)}>
+          <span>{t.hueSizeName[id]}</span>
+          <span className="hue-size-count">{t.hueCells(cellCount(SIZES[id]))}</span>
+        </button>
+      ))}
+    </div>
   );
 }

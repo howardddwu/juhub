@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useI18n } from '../../shared/i18n';
 import { navigate } from '../../router';
-import { HueBoard } from './HueBoard';
+import { HueBoard, SizePicker } from './HueBoard';
 import { cellLabel, colorAt, drawTargets, guessPoints, inkOn, sameCell, type Cell, type Marker } from './hueLogic';
+import { SIZES, loadSizeId, saveSizeId, type SizeId } from './hueLogic';
 
 /**
  * 简易版：不录人、不计分。App 随机出一个颜色，出题人按住看答案、口头给提示，
@@ -10,7 +11,9 @@ import { cellLabel, colorAt, drawTargets, guessPoints, inkOn, sameCell, type Cel
  */
 export function QuickGame() {
   const { t } = useI18n();
-  const [target, setTarget] = useState<Cell>(() => drawTargets(1)[0]);
+  const [sizeId, setSizeId] = useState<SizeId>(loadSizeId);
+  const board = SIZES[sizeId];
+  const [target, setTarget] = useState<Cell>(() => drawTargets(SIZES[loadSizeId()], 1)[0]);
   const [markers, setMarkers] = useState<Marker[]>([]);
   const [revealed, setRevealed] = useState(false);
   const [peek, setPeek] = useState(false);
@@ -30,8 +33,17 @@ export function QuickGame() {
     }
   };
 
+  const changeSize = (id: SizeId) => {
+    if (id === sizeId) return;
+    setSizeId(id);
+    saveSizeId(id);
+    setTarget(drawTargets(SIZES[id], 1)[0]);
+    setMarkers([]);
+    setRevealed(false);
+  };
+
   const next = () => {
-    setTarget(drawTargets(1)[0]);
+    setTarget(drawTargets(board, 1)[0]);
     setMarkers([]);
     setRevealed(false);
     setRound(round + 1);
@@ -49,10 +61,12 @@ export function QuickGame() {
         <span className="nav-spacer" />
       </header>
 
+      <SizePicker value={sizeId} onChange={changeSize} />
+
       <div className="hue-banner">
         <span className="game-kicker">{t.hueQuickRound(round)}</span>
         {revealed ? (
-          <span className="hue-preview" style={{ background: colorAt(target), color: inkOn(target) }}>
+          <span className="hue-preview" style={{ background: colorAt(target, board), color: inkOn(target, board) }}>
             {cellLabel(target)}
           </span>
         ) : (
@@ -60,7 +74,7 @@ export function QuickGame() {
         )}
       </div>
 
-      <HueBoard markers={markers} target={revealed ? target : null} onPick={revealed ? undefined : toggle} />
+      <HueBoard board={board} markers={markers} target={revealed ? target : null} onPick={revealed ? undefined : toggle} />
 
       {revealed && sorted.length > 0 && (
         <div className="card hue-quick-scores">
@@ -84,7 +98,7 @@ export function QuickGame() {
             {t.hueQuickPeek}
           </button>
           {peek && (
-            <div className="hue-peek-overlay" style={{ background: colorAt(target), color: inkOn(target) }}>
+            <div className="hue-peek-overlay" style={{ background: colorAt(target, board), color: inkOn(target, board) }}>
               {cellLabel(target)}
             </div>
           )}

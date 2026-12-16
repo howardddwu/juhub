@@ -7,8 +7,9 @@ import { navigate } from '../../router';
 import type { ToolProps } from '../registry';
 import { PlayerInput } from '../drink/PlayerInput';
 import { QuickGame } from './HueQuick';
-import { HueBoard } from './HueBoard';
+import { HueBoard, SizePicker } from './HueBoard';
 import { cellLabel, colorAt, drawTargets, inkOn, sameCell, scoreRound, type Cell, type Marker } from './hueLogic';
+import { SIZES, loadSizeId, saveSizeId, type SizeId } from './hueLogic';
 
 type Phase = 'setup' | 'handoff' | 'pick' | 'guess' | 'between' | 'reveal' | 'final';
 
@@ -23,6 +24,8 @@ function FullGame() {
   const [players, setPlayers] = useState<string[]>([]);
   const [roundsEach, setRoundsEach] = useState(1);
   const [twoClues, setTwoClues] = useState(true);
+  const [sizeId, setSizeId] = useState<SizeId>(loadSizeId);
+  const board = SIZES[sizeId];
 
   const [phase, setPhase] = useState<Phase>('setup');
   const [turn, setTurn] = useState(0); // 第几轮（全局）
@@ -44,7 +47,7 @@ function FullGame() {
 
   const beginTurn = (n: number) => {
     setTurn(n);
-    setCards(drawTargets(4));
+    setCards(drawTargets(board, 4));
     setTarget(null);
     setMarkers([]);
     setClueNo(1);
@@ -146,14 +149,14 @@ function FullGame() {
             <button
               key={cellLabel(c)}
               className={`hue-card ${target && sameCell(target, c) ? 'chosen' : ''}`}
-              style={{ background: colorAt(c), color: inkOn(c) }}
+              style={{ background: colorAt(c, board), color: inkOn(c, board) }}
               onClick={() => setTarget(c)}
             >
               {cellLabel(c)}
             </button>
           ))}
         </div>
-        <button className="btn block" onClick={() => { setCards(drawTargets(4)); setTarget(null); }}>
+        <button className="btn block" onClick={() => { setCards(drawTargets(board, 4)); setTarget(null); }}>
           {t.hueRedraw}
         </button>
         {target && <p className="ballot-hint">{t.hueGiveClue1}</p>}
@@ -173,7 +176,7 @@ function FullGame() {
           <div className="game-kicker">{cuer}</div>
           <div className="game-predicate">{t.hueGiveClue2}</div>
         </div>
-        <HueBoard markers={markers} />
+        <HueBoard board={board} markers={markers} />
         <PeekButton />
         <div className="bottom-actions">
           <button className="btn primary grow" onClick={() => { setClueNo(2); setGuessIdx(0); setPhase('guess'); }}>
@@ -198,11 +201,11 @@ function FullGame() {
             <Avatar name={currentGuesser} size={26} /> {t.hueYourTurn(currentGuesser)}
           </span>
         </div>
-        <HueBoard markers={markers} selected={selected} onPick={setSelected} />
+        <HueBoard board={board} markers={markers} selected={selected} onPick={setSelected} />
         <div className="hue-confirm">
           <span
             className="hue-preview"
-            style={selected ? { background: colorAt(selected), color: inkOn(selected) } : undefined}
+            style={selected ? { background: colorAt(selected, board), color: inkOn(selected, board) } : undefined}
           >
             {selected ? cellLabel(selected) : t.hueTapCell}
           </span>
@@ -222,12 +225,12 @@ function FullGame() {
       <div className="page hue-page">
         {nav(t.toolHue, () => {})}
         <div className="hue-banner">
-          <span className="hue-preview" style={{ background: colorAt(target!), color: inkOn(target!) }}>
+          <span className="hue-preview" style={{ background: colorAt(target!, board), color: inkOn(target!, board) }}>
             {cellLabel(target!)}
           </span>
           <span className="game-kicker">{t.hueAnswerIs(cuer)}</span>
         </div>
-        <HueBoard markers={markers} target={target} />
+        <HueBoard board={board} markers={markers} target={target} />
         <p className="ballot-hint">{t.hueScoringRule}</p>
         {scoreList(lastRound)}
         <button className="btn primary block" onClick={() => (last ? setPhase('final') : beginTurn(turn + 1))}>
@@ -270,6 +273,8 @@ function FullGame() {
 
       <h2 className="section-title">{t.hueSettings}</h2>
       <div className="card">
+        <span className="field-label">{t.hueBoardSize}</span>
+        <SizePicker value={sizeId} onChange={(id) => { setSizeId(id); saveSizeId(id); }} />
         <span className="field-label">{t.hueRoundsEach}</span>
         <div className="hue-seg">
           {[1, 2, 3].map((n) => (
@@ -304,7 +309,7 @@ function FullGame() {
           {t.huePeek(cuer)}
         </button>
         {peek && target && (
-          <div className="hue-peek-overlay" style={{ background: colorAt(target), color: inkOn(target) }}>
+          <div className="hue-peek-overlay" style={{ background: colorAt(target, board), color: inkOn(target, board) }}>
             {cellLabel(target)}
           </div>
         )}

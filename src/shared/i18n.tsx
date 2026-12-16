@@ -269,6 +269,9 @@ const zh = {
   hueQuickReveal: '揭晓',
   hueQuickSkip: '换一题',
   hueQuickNext: '下一题 ›',
+  hueBoardSize: '色板大小',
+  hueSizeName: { small: '小', medium: '中', large: '大' },
+  hueCells: (n: number) => `${n} 格`,
 };
 
 const en: typeof zh = {
@@ -532,6 +535,9 @@ const en: typeof zh = {
   hueQuickReveal: 'Reveal',
   hueQuickSkip: 'New color',
   hueQuickNext: 'Next ›',
+  hueBoardSize: 'Board size',
+  hueSizeName: { small: 'Small', medium: 'Medium', large: 'Large' },
+  hueCells: (n) => `${n} cells`,
 };
 
 export type Texts = typeof zh;

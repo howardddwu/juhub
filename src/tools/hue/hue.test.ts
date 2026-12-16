@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cellLabel, colorAt, cuerPoints, drawTargets, guessPoints, ringDistance, scoreRound } from './hueLogic';
+import { SIZES, cellCount, cellLabel, colorAt, cuerPoints, drawTargets, guessPoints, ringDistance, scoreRound } from './hueLogic';
 
 describe('色感默契计分', () => {
   const target = { r: 5, c: 10 };
@@ -36,11 +36,23 @@ describe('色感默契计分', () => {
   });
 
   it('最后一列是灰阶', () => {
-    expect(colorAt({ r: 0, c: 24 })).toMatch(/^hsl\(0 0% /);
+    expect(colorAt({ r: 0, c: 24 }, SIZES.large)).toMatch(/^hsl\(0 0% /);
+  });
+
+  it('三档大小的格子数', () => {
+    expect([SIZES.small, SIZES.medium, SIZES.large].map(cellCount)).toEqual([130, 266, 500]);
+  });
+
+  it('抽的色卡落在色板范围内', () => {
+    for (let i = 0; i < 50; i++) {
+      const [c] = drawTargets(SIZES.small, 1);
+      expect(c.r).toBeLessThan(10);
+      expect(c.c).toBeLessThan(13);
+    }
   });
 
   it('抽的色卡不重复', () => {
-    const cards = drawTargets(4);
+    const cards = drawTargets(SIZES.small, 4);
     const keys = new Set(cards.map(cellLabel));
     expect(keys.size).toBe(4);
   });
