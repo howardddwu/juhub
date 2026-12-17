@@ -1873,3 +1873,142 @@ select:focus {
   0%, 100% { box-shadow: 0 0 0 0 rgb(15 118 110 / 0%); }
   50% { box-shadow: 0 0 0 5px rgb(15 118 110 / 25%); }
 }
+
+/* ---- 刻度默契 ---- */
+.scale-dial {
+  padding: 4px 2px 6px;
+}
+
+.scale-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 40px;
+}
+
+.scale-ends span:last-child {
+  text-align: right;
+}
+
+.scale-track {
+  position: relative;
+  height: 44px;
+  border-radius: 22px;
+  background: linear-gradient(90deg, #60a5fa, #a78bfa 50%, #f472b6);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.scale-track.editable {
+  cursor: pointer;
+}
+
+.scale-tick {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  margin-left: -1px;
+  background: rgb(255 255 255 / 45%);
+}
+
+.scale-band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scale-band.b1 { background: rgb(255 255 255 / 35%); }
+.scale-band.b3 { background: rgb(255 255 255 / 55%); }
+.scale-band.b5 { background: #22c55e; }
+
+.scale-band-pts {
+  font-size: 11px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.scale-target {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  margin-left: -1.5px;
+  background: #14532d;
+  border-radius: 2px;
+}
+
+.scale-thumb {
+  position: absolute;
+  top: 50%;
+  width: 34px;
+  height: 54px;
+  margin-left: -17px;
+  margin-top: -27px;
+  border-radius: 12px;
+  background: #fff;
+  border: 3px solid #1f2937;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 25%);
+  pointer-events: none;
+}
+
+.scale-marker {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -24px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+.scale-marker-label {
+  transform: rotate(45deg);
+}
+
+.scale-clue-card {
+  margin-top: 12px;
+}
+
+.scale-clue-show .game-predicate {
+  font-size: 26px;
+}
+
+.scale-dots {
+  font-size: 28px;
+  letter-spacing: 6px;
+  color: var(--text-dim);
+  animation: scale-blink 1.2s ease-in-out infinite;
+}
+
+.scale-who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.scale-who-item {
+  opacity: 0.55;
+}
+
+.scale-who-item.done {
+  opacity: 1;
+}
+
+@keyframes scale-blink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}

@@ -5,7 +5,7 @@ import { copyText } from '../../shared/clipboard';
 import { recentNames, rememberNames } from '../../shared/namePool';
 import { navigate } from '../../router';
 import type { ToolProps } from '../registry';
-import { myClientId } from './net';
+import { myClientId } from '../../shared/peerRoom';
 import { useRoom, type Room } from './useRoom';
 import { SketchCanvas } from './SketchCanvas';
 import { MIN_PLAYERS, civiliansWin, currentDrawer, tally, type Player, type PublicState } from './sketchLogic';

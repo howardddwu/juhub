@@ -267,11 +267,6 @@ export function shuffle<T>(arr: T[], rand = Math.random): T[] {
   return a;
 }
 
-/** 房间码：4 位，去掉 0/O/1/I 这类容易看错的字符 */
-export function roomCode(rand = Math.random): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  return Array.from({ length: 4 }, () => chars[Math.floor(rand() * chars.length)]).join('');
-}
 
 /** 把一笔的点压缩：保留 3 位小数，并丢掉和上一个点几乎重合的点 */
 export function compactPoints(pts: number[]): number[] {
